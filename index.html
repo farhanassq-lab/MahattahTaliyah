@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Maktabah Shiddiq · Pilih Kitab</title>
-<meta name="description" content="Dua kitab bahasa Arab dengan harakat lengkap, terjemah per kalimat, mufradat & i'rab.">
+<title>Maktabah Shiddiq · Baca Kitab Azhar per Kalimat</title>
+<meta name="description" content="Kitab-kitab Al-Azhar kini lebih mudah dipahami! Baca per kalimat dengan harakat lengkap, terjemah, mufradat & i'rab. Yuk mulai belajar sekarang — gratis!">
 <meta name="theme-color" content="#0a1528">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Maktabah Shiddiq">
-<meta property="og:title" content="Maktabah Shiddiq · Pilih Kitab">
-<meta property="og:description" content="Tārīkh al-Adab al-Jāhilī & ‘Ilm al-Lughah — harakat lengkap · terjemah per kalimat · mufradat & i'rab">
+<meta property="og:title" content="📖 Baca Kitab Azhar, Paham per Kalimat — Maktabah Shiddiq">
+<meta property="og:description" content="Kitab-kitab Al-Azhar kini lebih mudah dipahami ✨ Harakat lengkap, terjemah per kalimat, mufradat & i'rab. Tārīkh al-Adab al-Jāhilī & ‘Ilm al-Lughah — yuk mulai baca sekarang, gratis!">
 <meta property="og:url" content="https://farhanassq-lab.github.io/MahattahTaliyah/">
-<meta property="og:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=3">
-<meta property="og:image:secure_url" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=3">
+<meta property="og:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=4">
+<meta property="og:image:secure_url" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Maktabah Shiddiq — Pilih Kitab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=3">
+<meta name="twitter:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=4">
 <link rel="icon" href="og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -186,11 +186,52 @@ footer .du{font-family:"Amiri Quran",Amiri,serif;font-size:20px;color:var(--gold
 @media (max-width:700px) and (max-height:660px){
  .mihrab{padding-top:30px}.meta,footer{display:none}.ayat .frame{height:92px}
 }
+
+/* ---------- Intro splash (Al-Azhar) ---------- */
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:linear-gradient(180deg,#050b18 0%,#0e1d3c 40%,#2a2350 62%,#6b3a5a 78%,#c8664a 92%,#f0a85a 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .6s}
+#intro.bye{clip-path:inset(0 0 100% 0)}
+#intro .glow{position:absolute;left:62%;bottom:4%;width:120vmin;height:120vmin;margin-left:-60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.95) 0%,rgba(255,190,110,.45) 22%,transparent 55%);transform:translateY(40%) scale(.6);opacity:0;animation:sunup 2.6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sunup{to{transform:none;opacity:1}}
+#intro .istars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.9}}
+#intro .moon{position:absolute;right:12%;top:9%;width:min(15vw,70px);height:min(15vw,70px);border-radius:50%;box-shadow:calc(min(15vw,70px)*-.22) calc(min(15vw,70px)*.1) 0 0 #f7e3a6;transform:rotate(-20deg) translateY(-30px);opacity:0;animation:moonIn 1.6s .2s ease forwards;filter:drop-shadow(0 0 18px rgba(247,227,166,.6))}
+@keyframes moonIn{to{opacity:1;transform:rotate(-20deg)}}
+#intro .azw{position:absolute;bottom:0;left:50%;width:max(100vw,210vw - 0px);transform:translateX(-62%);animation:rise2 1.6s .15s cubic-bezier(.2,.8,.2,1) both}
+#intro .azw svg{display:block;width:100%;height:auto}
+@media (min-aspect-ratio:1/1){#intro .azw{width:100vw;transform:none;left:0}}
+@keyframes rise2{from{margin-bottom:-40vh;opacity:.3}to{margin-bottom:0;opacity:1}}
+#intro svg.az .arch{opacity:0;animation:lamp 1s 1.5s forwards}
+@keyframes lamp{to{opacity:.5}}
+#intro .birds{position:absolute;top:30%;left:-120px;width:120px;animation:fly 6s 1s linear forwards}
+@keyframes fly{to{transform:translate(130vw,-12vh)}}
+#intro .msg{position:absolute;left:0;right:0;top:16%;text-align:center;padding:0 20px}
+#intro .w1{font-family:"Aref Ruqaa",Amiri,serif;font-size:clamp(46px,13vw,96px);color:#f6d98e;direction:rtl;text-shadow:0 0 30px rgba(246,217,142,.45);opacity:0;filter:blur(10px);transform:scale(1.15);animation:inW 1.2s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes inW{to{opacity:1;filter:none;transform:none}}
+#intro .w2{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(22px,6vw,38px);color:#fff;margin-top:4px;opacity:0;animation:fadeUp .9s 1.5s forwards}
+#intro .w3{font-size:clamp(11px,3vw,15px);letter-spacing:2px;white-space:nowrap;text-transform:uppercase;color:#f0dca4;margin-top:10px;opacity:0;animation:fadeUp .9s 1.85s forwards}
+#intro .w3 b{display:inline-block;width:18px;height:1px;background:#f0dca4;vertical-align:middle;margin:0 10px}
+#intro .skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 12px Inter,sans-serif;color:#f0dca4;background:rgba(0,0,0,.25);border:1px solid rgba(240,220,164,.45);border-radius:99px;padding:7px 14px;cursor:pointer}
+#intro .tap{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#f6e2a8;opacity:0;animation:fadeUp .8s 2.6s forwards;z-index:2;text-shadow:0 1px 6px #000}
+body.pre main{display:none}
+/* Azhar skyline behind landing */
+.skyline{position:fixed;left:50%;bottom:0;width:max(100vw,170vw);transform:translateX(-60%);z-index:1;pointer-events:none;opacity:.55;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+.skyline svg{display:block;width:100%;height:auto}
+@media (min-aspect-ratio:1/1){.skyline{width:100vw;left:0;transform:none}}
+.skyline svg .arch{opacity:.12}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
-<body>
+<body class="pre">
 <canvas id="sky"></canvas>
+<div id="intro">
+ <div class="istars" id="istars"></div><div class="moon"></div><div class="glow"></div>
+ <svg class="birds" viewBox="0 0 120 50" fill="none" stroke="#0b1226" stroke-width="2.4" stroke-linecap="round"><path d="M6 20q7-7 14 0q7-7 14 0"/><path d="M44 8q5-5 10 0q5-5 10 0"/><path d="M74 30q6-6 12 0q6-6 12 0"/></svg>
+ <div class="azw" preserve><svg class="az" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><path class="far" d="M30 330h60v70h-60zM170 350h60v50h-60zM300 305h60v95h-60z" fill="#070f20" opacity=".45"/><path class="main" d="M360 280h830v120h-830zM360 280h10v-10l-5-6-5 6zM378 280h10v-10l-5-6-5 6zM396 280h10v-10l-5-6-5 6zM414 280h10v-10l-5-6-5 6zM432 280h10v-10l-5-6-5 6zM450 280h10v-10l-5-6-5 6zM468 280h10v-10l-5-6-5 6zM486 280h10v-10l-5-6-5 6zM504 280h10v-10l-5-6-5 6zM522 280h10v-10l-5-6-5 6zM540 280h10v-10l-5-6-5 6zM558 280h10v-10l-5-6-5 6zM576 280h10v-10l-5-6-5 6zM594 280h10v-10l-5-6-5 6zM612 280h10v-10l-5-6-5 6zM630 280h10v-10l-5-6-5 6zM648 280h10v-10l-5-6-5 6zM666 280h10v-10l-5-6-5 6zM684 280h10v-10l-5-6-5 6zM702 280h10v-10l-5-6-5 6zM720 280h10v-10l-5-6-5 6zM738 280h10v-10l-5-6-5 6zM756 280h10v-10l-5-6-5 6zM774 280h10v-10l-5-6-5 6zM792 280h10v-10l-5-6-5 6zM810 280h10v-10l-5-6-5 6zM828 280h10v-10l-5-6-5 6zM846 280h10v-10l-5-6-5 6zM864 280h10v-10l-5-6-5 6zM882 280h10v-10l-5-6-5 6zM900 280h10v-10l-5-6-5 6zM918 280h10v-10l-5-6-5 6zM936 280h10v-10l-5-6-5 6zM954 280h10v-10l-5-6-5 6zM972 280h10v-10l-5-6-5 6zM990 280h10v-10l-5-6-5 6zM1008 280h10v-10l-5-6-5 6zM1026 280h10v-10l-5-6-5 6zM1044 280h10v-10l-5-6-5 6zM1062 280h10v-10l-5-6-5 6zM1080 280h10v-10l-5-6-5 6zM1098 280h10v-10l-5-6-5 6zM1116 280h10v-10l-5-6-5 6zM1134 280h10v-10l-5-6-5 6zM1152 280h10v-10l-5-6-5 6zM1170 280h10v-10l-5-6-5 6zM1188 280h10v-10l-5-6-5 6zM640 235h160v45h-160zM640 225h10v-9l-5-5-5 5zM656 225h10v-9l-5-5-5 5zM672 225h10v-9l-5-5-5 5zM688 225h10v-9l-5-5-5 5zM704 225h10v-9l-5-5-5 5zM720 225h10v-9l-5-5-5 5zM736 225h10v-9l-5-5-5 5zM752 225h10v-9l-5-5-5 5zM768 225h10v-9l-5-5-5 5zM784 225h10v-9l-5-5-5 5zM491 280h108v14h-108zM495 280C495 225 530 212.5 545 205C560 212.5 595 225 595 280zM543.5 189h3v16h-3zM861 280h88v14h-88zM865 280C865 236 893 226 905 220C917 226 945 236 945 280zM903.5 204h3v16h-3zM1086 280h68v14h-68zM1090 280C1090 247 1111 239.5 1120 235C1129 239.5 1150 247 1150 280zM1118.5 219h3v16h-3zM996.06 189.8h27.88v90.19999999999999h-27.88zM990.06 189.8h39.879999999999995l-6 8h-27.88zM999.34 124.20000000000002h21.32v65.6h-21.32zM993.34 124.20000000000002h33.32l-6 8h-21.32zM1001.8 75.00000000000003h16.4v49.199999999999996h-16.4zM995.8 75.00000000000003h28.4l-6 8h-16.4zM1004.26 53.68000000000003h11.479999999999999v21.32h-11.479999999999999zM1002.62 53.68000000000003C1002.62 42.72070000000002 1008.2288 39.73180000000003 1010 33.754000000000026C1011.7712 39.73180000000003 1017.38 42.72070000000002 1017.38 53.68000000000003zM1008.8 19.754000000000026h2.4v14h-2.4zM1010 11.754000000000026a4 4 0 1 0 .1 0zM705.96 141.39999999999998h28.080000000000002v93.60000000000001h-28.080000000000002zM699.96 141.39999999999998h40.08l-6 8h-28.080000000000002zM708.3 86.79999999999998h23.400000000000002v54.6h-23.400000000000002zM702.3 86.79999999999998h35.400000000000006l-6 8h-23.400000000000002zM706.74 60.27999999999999h26.52v26.52h-26.52zM700.74 60.27999999999999h38.519999999999996l-6 8h-26.52zM707.5200000000001 38.43999999999998h9.36v21.84h-9.36zM706.35 38.43999999999998C706.35 29.75274999999998 710.796 27.383499999999984 712.2 22.644999999999982C713.604 27.383499999999984 718.0500000000001 29.75274999999998 718.0500000000001 38.43999999999998zM711 8.644999999999982h2.4v14h-2.4zM712.2 0.6449999999999818a4 4 0 1 0 .1 0zM723.12 38.43999999999998h9.36v21.84h-9.36zM721.9499999999999 38.43999999999998C721.9499999999999 29.75274999999998 726.396 27.383499999999984 727.8 22.644999999999982C729.204 27.383499999999984 733.65 29.75274999999998 733.65 38.43999999999998zM726.5999999999999 8.644999999999982h2.4v14h-2.4zM727.8 0.6449999999999818a4 4 0 1 0 .1 0zM829.8 199.25h20.4v80.75h-20.4zM823.8 199.25h32.4l-6 8h-20.4zM832.35 148.25h15.299999999999999v51h-15.299999999999999zM826.35 148.25h27.299999999999997l-6 8h-15.299999999999999zM834.9 129.55h10.2v18.7h-10.2zM834.05 129.55C834.05 120.71425 838.572 118.30450000000002 840 113.48500000000001C841.428 118.30450000000002 845.95 120.71425 845.95 129.55zM838.8 99.48500000000001h2.4v14h-2.4zM840 91.48500000000001a4 4 0 1 0 .1 0zM421.6 213.5h16.799999999999997v66.5h-16.799999999999997zM415.6 213.5h28.799999999999997l-6 8h-16.799999999999997zM423.7 171.5h12.6v42h-12.6zM417.7 171.5h24.6l-6 8h-12.6zM425.8 156.1h8.399999999999999v15.399999999999999h-8.399999999999999zM425.1 156.1C425.1 148.8235 428.824 146.839 430 142.87C431.176 146.839 434.9 148.8235 434.9 156.1zM428.8 128.87h2.4v14h-2.4zM430 120.87a4 4 0 1 0 .1 0zM296 260h8v90h-8zM290 300.5h20l-6 8h-8zM295 260L300 234L305 260zM146 310h8v60h-8zM140 337h20l-6 8h-8zM145 310L150 284L155 310z" fill="#070f20" stroke="none" stroke-width="1.4"/><path class="arch" d="M380 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM430 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM480 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM530 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM580 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM830 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM880 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM930 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM980 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM1030 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM1080 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM1130 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM695 400v-85c0-26 15-40 25-48c10 8 25 22 25 48v85z" fill="#f6c36a" opacity=".55"/></svg></div>
+ <div class="msg"><div class="w1">أَهْلًا وَسَهْلًا</div><div class="w2">Selamat datang, penuntut ilmu</div><div class="w3"><b></b>Dari serambi Al-Azhar · Kairo<b></b></div></div>
+ <button class="skip" id="skip">Lewati ›</button><div class="tap">Ketuk di mana saja untuk masuk</div>
+</div>
+<div class="skyline"><svg class="az2" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><path class="far" d="M30 330h60v70h-60zM170 350h60v50h-60zM300 305h60v95h-60z" fill="#1a2c55" opacity=".45"/><path class="main" d="M360 280h830v120h-830zM360 280h10v-10l-5-6-5 6zM378 280h10v-10l-5-6-5 6zM396 280h10v-10l-5-6-5 6zM414 280h10v-10l-5-6-5 6zM432 280h10v-10l-5-6-5 6zM450 280h10v-10l-5-6-5 6zM468 280h10v-10l-5-6-5 6zM486 280h10v-10l-5-6-5 6zM504 280h10v-10l-5-6-5 6zM522 280h10v-10l-5-6-5 6zM540 280h10v-10l-5-6-5 6zM558 280h10v-10l-5-6-5 6zM576 280h10v-10l-5-6-5 6zM594 280h10v-10l-5-6-5 6zM612 280h10v-10l-5-6-5 6zM630 280h10v-10l-5-6-5 6zM648 280h10v-10l-5-6-5 6zM666 280h10v-10l-5-6-5 6zM684 280h10v-10l-5-6-5 6zM702 280h10v-10l-5-6-5 6zM720 280h10v-10l-5-6-5 6zM738 280h10v-10l-5-6-5 6zM756 280h10v-10l-5-6-5 6zM774 280h10v-10l-5-6-5 6zM792 280h10v-10l-5-6-5 6zM810 280h10v-10l-5-6-5 6zM828 280h10v-10l-5-6-5 6zM846 280h10v-10l-5-6-5 6zM864 280h10v-10l-5-6-5 6zM882 280h10v-10l-5-6-5 6zM900 280h10v-10l-5-6-5 6zM918 280h10v-10l-5-6-5 6zM936 280h10v-10l-5-6-5 6zM954 280h10v-10l-5-6-5 6zM972 280h10v-10l-5-6-5 6zM990 280h10v-10l-5-6-5 6zM1008 280h10v-10l-5-6-5 6zM1026 280h10v-10l-5-6-5 6zM1044 280h10v-10l-5-6-5 6zM1062 280h10v-10l-5-6-5 6zM1080 280h10v-10l-5-6-5 6zM1098 280h10v-10l-5-6-5 6zM1116 280h10v-10l-5-6-5 6zM1134 280h10v-10l-5-6-5 6zM1152 280h10v-10l-5-6-5 6zM1170 280h10v-10l-5-6-5 6zM1188 280h10v-10l-5-6-5 6zM640 235h160v45h-160zM640 225h10v-9l-5-5-5 5zM656 225h10v-9l-5-5-5 5zM672 225h10v-9l-5-5-5 5zM688 225h10v-9l-5-5-5 5zM704 225h10v-9l-5-5-5 5zM720 225h10v-9l-5-5-5 5zM736 225h10v-9l-5-5-5 5zM752 225h10v-9l-5-5-5 5zM768 225h10v-9l-5-5-5 5zM784 225h10v-9l-5-5-5 5zM491 280h108v14h-108zM495 280C495 225 530 212.5 545 205C560 212.5 595 225 595 280zM543.5 189h3v16h-3zM861 280h88v14h-88zM865 280C865 236 893 226 905 220C917 226 945 236 945 280zM903.5 204h3v16h-3zM1086 280h68v14h-68zM1090 280C1090 247 1111 239.5 1120 235C1129 239.5 1150 247 1150 280zM1118.5 219h3v16h-3zM996.06 189.8h27.88v90.19999999999999h-27.88zM990.06 189.8h39.879999999999995l-6 8h-27.88zM999.34 124.20000000000002h21.32v65.6h-21.32zM993.34 124.20000000000002h33.32l-6 8h-21.32zM1001.8 75.00000000000003h16.4v49.199999999999996h-16.4zM995.8 75.00000000000003h28.4l-6 8h-16.4zM1004.26 53.68000000000003h11.479999999999999v21.32h-11.479999999999999zM1002.62 53.68000000000003C1002.62 42.72070000000002 1008.2288 39.73180000000003 1010 33.754000000000026C1011.7712 39.73180000000003 1017.38 42.72070000000002 1017.38 53.68000000000003zM1008.8 19.754000000000026h2.4v14h-2.4zM1010 11.754000000000026a4 4 0 1 0 .1 0zM705.96 141.39999999999998h28.080000000000002v93.60000000000001h-28.080000000000002zM699.96 141.39999999999998h40.08l-6 8h-28.080000000000002zM708.3 86.79999999999998h23.400000000000002v54.6h-23.400000000000002zM702.3 86.79999999999998h35.400000000000006l-6 8h-23.400000000000002zM706.74 60.27999999999999h26.52v26.52h-26.52zM700.74 60.27999999999999h38.519999999999996l-6 8h-26.52zM707.5200000000001 38.43999999999998h9.36v21.84h-9.36zM706.35 38.43999999999998C706.35 29.75274999999998 710.796 27.383499999999984 712.2 22.644999999999982C713.604 27.383499999999984 718.0500000000001 29.75274999999998 718.0500000000001 38.43999999999998zM711 8.644999999999982h2.4v14h-2.4zM712.2 0.6449999999999818a4 4 0 1 0 .1 0zM723.12 38.43999999999998h9.36v21.84h-9.36zM721.9499999999999 38.43999999999998C721.9499999999999 29.75274999999998 726.396 27.383499999999984 727.8 22.644999999999982C729.204 27.383499999999984 733.65 29.75274999999998 733.65 38.43999999999998zM726.5999999999999 8.644999999999982h2.4v14h-2.4zM727.8 0.6449999999999818a4 4 0 1 0 .1 0zM829.8 199.25h20.4v80.75h-20.4zM823.8 199.25h32.4l-6 8h-20.4zM832.35 148.25h15.299999999999999v51h-15.299999999999999zM826.35 148.25h27.299999999999997l-6 8h-15.299999999999999zM834.9 129.55h10.2v18.7h-10.2zM834.05 129.55C834.05 120.71425 838.572 118.30450000000002 840 113.48500000000001C841.428 118.30450000000002 845.95 120.71425 845.95 129.55zM838.8 99.48500000000001h2.4v14h-2.4zM840 91.48500000000001a4 4 0 1 0 .1 0zM421.6 213.5h16.799999999999997v66.5h-16.799999999999997zM415.6 213.5h28.799999999999997l-6 8h-16.799999999999997zM423.7 171.5h12.6v42h-12.6zM417.7 171.5h24.6l-6 8h-12.6zM425.8 156.1h8.399999999999999v15.399999999999999h-8.399999999999999zM425.1 156.1C425.1 148.8235 428.824 146.839 430 142.87C431.176 146.839 434.9 148.8235 434.9 156.1zM428.8 128.87h2.4v14h-2.4zM430 120.87a4 4 0 1 0 .1 0zM296 260h8v90h-8zM290 300.5h20l-6 8h-8zM295 260L300 234L305 260zM146 310h8v60h-8zM140 337h20l-6 8h-8zM145 310L150 284L155 310z" fill="#1a2c55" stroke="none" stroke-width="1.4"/><path class="arch" d="M380 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM430 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM480 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM530 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM580 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM830 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM880 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM930 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM980 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM1030 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM1080 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM1130 380v-48c0-14 10-24 15-30c5 6 15 16 15 30v48zM695 400v-85c0-26 15-40 25-48c10 8 25 22 25 48v85z" fill="#f6c36a" opacity=".55"/></svg></div>
+
 <div class="pattern"></div>
 <div class="letters" id="letters"></div>
 <main>
@@ -264,6 +305,12 @@ footer .du{font-family:"Amiri Quran",Amiri,serif;font-size:20px;color:var(--gold
 </div>
 
 <script>
+// intro splash
+(function(){const it=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('azIntro')==='1'}catch(e){}
+ const st=document.getElementById('istars');for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*45+'%';e.style.animationDelay=(Math.random()*2.4)+'s';st.appendChild(e)}
+ let done=false;function go(){if(done)return;done=true;try{sessionStorage.setItem('azIntro','1')}catch(e){}document.body.classList.remove('pre');it.classList.add('bye');setTimeout(()=>it.remove(),1100)}
+ if(seen){it.remove();document.body.classList.remove('pre');return}
+ it.addEventListener('click',go);setTimeout(go,4200)})();
 const DPR=Math.min(devicePixelRatio||1,2);
 // starfield
 const cv=document.getElementById('sky'),cx=cv.getContext('2d');let W,H,S=[];
