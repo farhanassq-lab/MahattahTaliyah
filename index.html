@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maktabah Shiddiq · Pilih Kitab</title>
+<meta name="description" content="Dua kitab bahasa Arab dengan harakat lengkap, terjemah per kalimat, mufradat & i'rab.">
+<meta name="theme-color" content="#0a1528">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maktabah Shiddiq · Pilih Kitab">
+<meta property="og:description" content="Tārīkh al-Adab al-Jāhilī & ‘Ilm al-Lughah — harakat lengkap · terjemah per kalimat · mufradat & i'rab">
+<meta property="og:url" content="https://farhanassq-lab.github.io/LughahMumtaz2026/">
+<meta property="og:image" content="https://farhanassq-lab.github.io/LughahMumtaz2026/og.jpg">
+<meta property="og:image:secure_url" content="https://farhanassq-lab.github.io/LughahMumtaz2026/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://farhanassq-lab.github.io/LughahMumtaz2026/og.jpg">
+<link rel="icon" href="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d6b467;--gold2:#f0dca4;--ink:#0a1528;--navy:#112038;--txt:#f3ead3}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#0a1528}html,body{min-height:100%}
+body{background:radial-gradient(ellipse at 70% 0%,#24406e 0%,#112038 45%,#0a1528 100%) fixed;color:var(--txt);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.letters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.letters span{position:absolute;bottom:-80px;font-family:Amiri,serif;color:var(--gold);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.18}85%{opacity:.12}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:calc(38px + env(safe-area-inset-top)) 20px 40px}
+header{text-align:center;margin-bottom:34px}
+.seal{width:78px;height:78px;margin:0 auto 18px;position:relative}
+.seal svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font-family:Amiri,serif;font-size:34px;color:var(--gold2);font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bismillah{font-family:Amiri,serif;font-size:clamp(26px,6vw,40px);color:var(--gold2);direction:rtl;text-shadow:0 0 22px rgba(214,180,103,.35);opacity:0;animation:fadeUp 1s .2s forwards}
+h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(32px,7.5vw,56px);line-height:1.05;margin-top:10px;background:linear-gradient(100deg,#fff 0%,var(--gold2) 30%,#fff 50%,var(--gold) 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp 1s .45s both,shimmer 6s 1.5s linear infinite}
+@keyframes shimmer{to{background-position:-250% 0}}
+.tag{color:#cfc4a6;font-size:15px;margin-top:12px;opacity:0;animation:fadeUp 1s .7s forwards}
+.orn{color:var(--gold);letter-spacing:12px;margin-top:16px;font-size:14px;opacity:0;animation:fadeUp 1s .85s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;perspective:1200px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;border-radius:24px;padding:2px;background:linear-gradient(140deg,rgba(214,180,103,.9),rgba(214,180,103,.12) 40%,rgba(214,180,103,.12) 60%,rgba(214,180,103,.9));transform-style:preserve-3d;transition:transform .25s ease,box-shadow .3s;opacity:0;animation:cardIn .9s cubic-bezier(.2,.8,.2,1) forwards;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.card:nth-child(1){animation-delay:1s}.card:nth-child(2){animation-delay:1.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(18deg) scale(.95)}to{opacity:1;transform:none}}
+.in{position:relative;border-radius:22px;overflow:hidden;padding:26px 22px 22px;min-height:330px;display:flex;flex-direction:column;background:linear-gradient(160deg,#1b3157,#0d1a30 70%)}
+.card.b2 .in{background:linear-gradient(160deg,#2a2446,#120f26 70%)}
+.in::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0l8.8 21.2L60 30l-21.2 8.8L30 60l-8.8-21.2L0 30l21.2-8.8z' fill='none' stroke='%23d6b467' stroke-opacity='.09'/%3E%3C/svg%3E");opacity:.9}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,240,200,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover .glare,.card.tilt .glare{opacity:1}
+.sweep{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.14),transparent);transform:skewX(-18deg);animation:sweep 5s 2.5s ease-in-out infinite}
+.card.b2 .sweep{animation-delay:3.6s}
+@keyframes sweep{0%{left:-60%}35%,100%{left:130%}}
+.num{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:600}
+.num i{font-style:normal;border:1px solid rgba(214,180,103,.5);border-radius:99px;padding:4px 10px;letter-spacing:1px;font-size:11px;color:var(--gold2)}
+.ar{position:relative;font-family:Amiri,serif;font-weight:700;direction:rtl;text-align:right;font-size:31px;line-height:1.45;color:#e9cf87;margin:22px 0 10px;text-shadow:0 4px 18px rgba(0,0,0,.4);transform:translateZ(40px)}
+.en{position:relative;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:27px;line-height:1.1;color:#fff;transform:translateZ(30px)}
+.desc{position:relative;font-size:13.5px;color:#cfc4a6;margin-top:8px;line-height:1.5}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
+.chips span{font-size:11.5px;background:rgba(214,180,103,.13);border:1px solid rgba(214,180,103,.45);color:var(--gold2);border-radius:99px;padding:5px 10px}
+.go{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--gold),#ecd28f);color:#1a1405;font-weight:700;font-size:15px;border-radius:14px;padding:13px 16px;overflow:hidden;transform:translateZ(25px)}
+.go svg{width:22px;height:22px;transition:transform .3s}
+.card:hover .go svg{transform:translateX(5px)}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.card:hover .go::after{transform:translateX(120%)}
+.card:active{transform:scale(.97)!important}
+.prog{position:relative;font-size:12px;color:#a9c2e8;margin-top:10px;min-height:16px}
+footer{text-align:center;color:#8f8a78;font-size:12.5px;margin-top:38px;opacity:0;animation:fadeUp 1s 1.6s forwards}
+footer b{color:var(--gold)}
+/* page transition */
+.veil{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle at var(--vx,50%) var(--vy,50%),#e9cf87 0,#0a1528 0);clip-path:circle(0 at var(--vx,50%) var(--vy,50%));transition:clip-path .7s cubic-bezier(.7,0,.3,1)}
+.veil.on{clip-path:circle(150% at var(--vx,50%) var(--vy,50%))}
+.veil div{position:absolute;inset:0;display:grid;place-items:center;font-family:Amiri,serif;font-size:42px;color:var(--gold2);opacity:0;transition:opacity .3s .4s;background:#0a1528}
+.veil.on div{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;opacity:1!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="letters" id="letters"></div>
+<main>
+<header>
+ <div class="seal"><svg viewBox="0 0 100 100"><g fill="none" stroke="#d6b467" stroke-width="1.4"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="46" stroke-opacity=".45"/><circle cx="50" cy="50" r="38" stroke-opacity=".25"/></g></svg><b>ك</b></div>
+ <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+ <h1>Pilih Kitab</h1>
+ <p class="tag">Harakat lengkap · terjemah per kalimat · mufradat & i'rab</p>
+ <div class="orn">✦ ✦ ✦</div>
+</header>
+
+<section class="grid">
+ <a class="card b1" href="tarikh.html" data-k="tarikh">
+  <div class="in"><div class="glare"></div><div class="sweep"></div>
+   <div class="num">Kitab 01 <i>250 hlm</i></div>
+   <div class="ar">تَارِيخُ الأَدَبِ العَرَبِيِّ<br>فِي العَصْرِ الجَاهِلِيِّ</div>
+   <div class="en">Sastra Arab Jahiliah</div>
+   <div class="desc">Sejarah sastra Arab masa Jahiliah: syair, prosa, mu‘allaqāt & para penyairnya.</div>
+   <div class="chips"><span>Syair & Prosa</span><span>Mu‘allaqāt</span><span>Ringkasan bab</span></div>
+   <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+ </a>
+ <a class="card b2" href="lughah.html" data-k="lughah">
+  <div class="in"><div class="glare"></div><div class="sweep"></div>
+   <div class="num">Kitab 02 <i>164 hlm</i></div>
+   <div class="ar">عِلْمُ اللُّغَةِ<br>أُصُولُهُ وَقَضَايَاهُ</div>
+   <div class="en">‘Ilm al-Lughah</div>
+   <div class="desc">Dasar-dasar linguistik: fonetik, sharaf, nahwu & semantik beserta tokoh-tokohnya.</div>
+   <div class="chips"><span>Linguistik</span><span>4 Tingkatan</span><span>Soal + kunci</span></div>
+   <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+ </a>
+</section>
+<footer>Ketuk kalimat Arab untuk melihat <b>terjemah · maksud · mufradat · i'rab</b></footer>
+</main>
+<div class="veil" id="veil"><div>اقْرَأْ</div></div>
+
+<script>
+// starfield
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let W,H,S=[];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;S=Array.from({length:Math.min(140,innerWidth/4)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.3)*devicePixelRatio,p:Math.random()*6.28,s:Math.random()*.02+.005,v:Math.random()*.15+.03}))}
+rs();addEventListener('resize',rs);
+let shoot=null;
+(function dr(){cx.clearRect(0,0,W,H);for(const s of S){s.p+=s.s;s.y-=s.v;if(s.y<0)s.y=H;const a=.35+.65*Math.abs(Math.sin(s.p));cx.fillStyle=`rgba(240,220,164,${a})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}
+ if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.7+W*.3,y:Math.random()*H*.3,l:0};
+ if(shoot){shoot.l+=14*devicePixelRatio;const g=cx.createLinearGradient(shoot.x-shoot.l,shoot.y+shoot.l*.45,shoot.x-shoot.l+90,shoot.y+shoot.l*.45-40);g.addColorStop(0,'rgba(240,220,164,0)');g.addColorStop(1,'rgba(255,245,215,.9)');cx.strokeStyle=g;cx.lineWidth=1.6*devicePixelRatio;cx.beginPath();cx.moveTo(shoot.x-shoot.l,shoot.y+shoot.l*.45);cx.lineTo(shoot.x-shoot.l+90,shoot.y+shoot.l*.45-40);cx.stroke();if(shoot.l>W*.6)shoot=null}
+ requestAnimationFrame(dr)})();
+// floating letters
+const L='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' '),box=document.getElementById('letters');
+for(let i=0;i<18;i++){const e=document.createElement('span');e.textContent=L[Math.random()*L.length|0];e.style.left=Math.random()*100+'%';e.style.fontSize=(22+Math.random()*40)+'px';e.style.animationDuration=(14+Math.random()*16)+'s';e.style.animationDelay=(-Math.random()*20)+'s';box.appendChild(e)}
+// 3D tilt
+document.querySelectorAll('.card').forEach(c=>{
+ const mv=(x,y)=>{const r=c.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;c.style.transform=`rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*12}deg) translateY(-6px)`;c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');c.classList.add('tilt')};
+ const rst=()=>{c.style.transform='';c.classList.remove('tilt')};
+ c.addEventListener('mousemove',e=>mv(e.clientX,e.clientY));c.addEventListener('mouseleave',rst);
+ c.addEventListener('touchmove',e=>{const t=e.touches[0];mv(t.clientX,t.clientY)},{passive:true});c.addEventListener('touchend',rst);
+ c.addEventListener('animationend',()=>{c.style.opacity=1;c.style.animation='none'});
+ // portal transition
+ c.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const v=document.getElementById('veil');v.style.setProperty('--vx',e.clientX+'px');v.style.setProperty('--vy',e.clientY+'px');v.classList.add('on');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){};setTimeout(()=>location.href=c.getAttribute('href'),750)});
+});
+// gyroscope tilt (mobile)
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;document.querySelectorAll('.card:not(.tilt)').forEach(c=>{if(c.style.animation!=='none')return;c.style.transform=`rotateY(${Math.max(-8,Math.min(8,e.gamma/4))}deg) rotateX(${Math.max(-8,Math.min(8,(e.beta-45)/6))}deg)`})});
+addEventListener('pageshow',()=>document.getElementById('veil').classList.remove('on'));
+</script>
+</body>
+</html>
