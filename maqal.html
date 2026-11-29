@@ -1424,6 +1424,16 @@ nav.toc .pages a.on{background:linear-gradient(135deg,#f0dca4,#c9a14f)!important
 .tsec.hid,.sub.hid{display:none}
 .pglab{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8396b6;margin:12px 0 0}
 #sbToggle{display:inline-grid}
+#fsBtn{display:inline-grid}
+#fsBtn svg{width:20px;height:20px}
+body.fs-on #fsBtn .i1,body:not(.fs-on) #fsBtn .i2{display:none}
+body.fs-on .layout{grid-template-columns:0 minmax(0,1fr)!important}
+body.fs-on nav.toc{transform:translateX(-100%);visibility:hidden}
+body.fs-on .layout>main{max-width:1100px;margin:0 auto;width:100%}
+.fs-tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:rgba(10,21,40,.92);color:#f0dca4;border:1px solid rgba(214,180,103,.5);border-radius:99px;padding:8px 16px;font:600 13px Inter,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none}
+.fs-tip.show{opacity:1}
+@media (max-width:960px){#fsBtn{display:none}}
+
 @media (max-width:960px){
  .layout{grid-template-columns:minmax(0,1fr)!important}
  .layout>main{padding:14px 10px 90px}
@@ -1489,6 +1499,20 @@ nav.toc .pages a.on{background:linear-gradient(135deg,#f0dca4,#c9a14f)!important
  const ti=document.querySelector('.top-in');if(ti)ti.insertBefore(tb,ti.firstChild);
  const K='sbmin_'+location.pathname;try{if(localStorage.getItem(K)==='1')document.body.classList.add('sb-min')}catch(e){}
  tb.onclick=()=>{document.body.classList.toggle('sb-min');try{localStorage.setItem(K,document.body.classList.contains('sb-min')?'1':'0')}catch(e){}};
+
+ // fullscreen (laptop)
+ const fb=document.createElement('button');fb.id='fsBtn';fb.className='iconbtn';fb.title='Layar penuh (F)';fb.setAttribute('aria-label','Layar penuh');
+ fb.innerHTML='<svg class="i1" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+ if(ti)ti.insertBefore(fb,tb.nextSibling);
+ const de=document.documentElement,canFS=!!(de.requestFullscreen||de.webkitRequestFullscreen);
+ const tip=document.createElement('div');tip.className='fs-tip';document.body.appendChild(tip);let tt;
+ const say=m=>{tip.textContent=m;tip.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('show'),2200)};
+ const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ function setFS(on){document.body.classList.toggle('fs-on',on);if(on){if(canFS&&!isFS()){(de.requestFullscreen||de.webkitRequestFullscreen).call(de).catch?.(()=>{})}say('Mode layar penuh · tekan Esc atau F untuk keluar')}else{if(isFS())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}setTimeout(sh,300)}
+ fb.onclick=()=>setFS(!document.body.classList.contains('fs-on'));
+ document.addEventListener('fullscreenchange',()=>{if(!isFS())document.body.classList.remove('fs-on');setTimeout(sh,300)});
+ document.addEventListener('webkitfullscreenchange',()=>{if(!isFS())document.body.classList.remove('fs-on')});
+ addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();fb.click()}});
 })();
 </script>
 </body>
