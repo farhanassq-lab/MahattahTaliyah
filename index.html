@@ -9,16 +9,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Maktabah Shiddiq">
 <meta property="og:title" content="📖 Baca Kitab Azhar, Paham per Kalimat — Maktabah Shiddiq">
-<meta property="og:description" content="Kitab-kitab Al-Azhar kini lebih mudah dipahami ✨ Harakat lengkap, terjemah per kalimat, mufradat & i'rab. Tārīkh al-Adab al-Jāhilī & ‘Ilm al-Lughah — yuk mulai baca sekarang, gratis!">
+<meta property="og:description" content="Kitab-kitab Al-Azhar kini lebih mudah dipahami ✨ Harakat lengkap, terjemah per kalimat, mufradat & i'rab. Tārīkh al-Adab al-Jāhilī, ‘Ilm al-Lughah & Fann al-Maqāl — yuk mulai baca sekarang, gratis!">
 <meta property="og:url" content="https://farhanassq-lab.github.io/MahattahTaliyah/">
-<meta property="og:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=4">
-<meta property="og:image:secure_url" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=4">
+<meta property="og:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=5">
+<meta property="og:image:secure_url" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Maktabah Shiddiq — Pilih Kitab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=4">
+<meta name="twitter:image" content="https://farhanassq-lab.github.io/MahattahTaliyah/og.jpg?v=5">
 <link rel="icon" href="og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -83,7 +83,7 @@ h1 small{display:block;font-family:"Aref Ruqaa",Amiri,serif;font-size:.5em;color
 .card::after{content:"";position:absolute;inset:0;z-index:-2;background:rgba(214,180,103,.25);border-radius:26px}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes rot{to{--ang:360deg}}
-.card:nth-child(1){animation-delay:1.1s}.card:nth-child(2){animation-delay:1.3s}.card.b2::before{animation-delay:-2.5s}
+.card:nth-child(1){animation-delay:1.1s}.card:nth-child(2){animation-delay:1.3s}.card:nth-child(3){animation-delay:1.5s}.card.b3::before{animation-delay:-1.2s}.card.b3 .in{background:linear-gradient(160deg,#173f3a,#0a1f1d 75%)}.card.b2::before{animation-delay:-2.5s}
 @keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(18deg) scale(.95)}to{opacity:1;transform:none}}
 .in{position:relative;border-radius:24px;overflow:hidden;padding:24px 22px 22px;min-height:350px;display:flex;flex-direction:column;background:linear-gradient(160deg,#1b3157,#0b182d 75%)}
 .card.b2 .in{background:linear-gradient(160deg,#2c2550,#100d24 75%)}
@@ -166,17 +166,18 @@ footer .du{font-family:"Amiri Quran",Amiri,serif;font-size:20px;color:var(--gold
  .slide .s{font-size:9.5px;margin-top:2px}
  .dots{position:absolute;left:0;right:0;bottom:9px;margin:0;gap:5px}.dots b{width:5px;height:5px}.dots b.on{width:16px}
  .sec{flex:none;margin:0 0 8px;font-size:10.5px}
- .grid{flex:1;min-height:0;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:12px}
+ .grid{flex:1;min-height:0;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;gap:9px}
  .card{border-radius:20px;min-height:0}
  .card::after{border-radius:20px}
- .in{min-height:0;height:100%;padding:12px 16px 12px;border-radius:18px}
+ .in{min-height:0;height:100%;padding:9px 14px 9px;border-radius:18px}
  .in::before{width:170px;height:170px;right:-55px;top:-55px}
  .desc,.chips,.stat{display:none}
  .num{font-size:10.5px}.num em,.num i{display:none}
- .ar{font-size:clamp(19px,5.6vw,24px);line-height:1.35;margin:2px 0 2px}
- .en{font-size:20px}
+ .ar{font-size:clamp(17px,5vw,21px);line-height:1.3;margin:0}
+ .card .ar br{display:none}
+ .en{font-size:18px}
  .meta{display:block}
- .go{padding:9px 14px;font-size:13.5px;border-radius:12px;margin-top:auto}
+ .go{padding:7px 12px;font-size:12.5px;border-radius:10px;margin-top:auto}
  footer{flex:none;margin-top:8px;font-size:0}
  footer .du{font-size:16px;margin:0}
 }
@@ -264,7 +265,7 @@ body.pre main{display:none}
  <a class="card b1" href="tarikh.html" data-t="Sastra Arab Jahiliah">
   <div class="in"><div class="glare"></div><div class="sweep"></div>
    <div class="num">Kitab ١ <em>أ</em></div>
-   <div class="ar">تَارِيخُ الأَدَبِ العَرَبِيِّ<br>فِي العَصْرِ الجَاهِلِيِّ</div>
+   <div class="ar">تَارِيخُ الأَدَبِ العَرَبِيِّ <br>فِي العَصْرِ الجَاهِلِيِّ</div>
    <div class="en">Sastra Arab Jahiliah</div>
    <div class="meta">250 hlm · 6 bab · syair, prosa & mu‘allaqāt</div>
    <div class="desc">Sejarah sastra Arab masa Jahiliah: syair, prosa, mu‘allaqāt & para penyairnya.</div>
@@ -276,12 +277,25 @@ body.pre main{display:none}
  <a class="card b2" href="lughah.html" data-t="‘Ilm al-Lughah">
   <div class="in"><div class="glare"></div><div class="sweep"></div>
    <div class="num">Kitab ٢ <em>ب</em></div>
-   <div class="ar">عِلْمُ اللُّغَةِ<br>أُصُولُهُ وَقَضَايَاهُ</div>
+   <div class="ar">عِلْمُ اللُّغَةِ <br>أُصُولُهُ وَقَضَايَاهُ</div>
    <div class="en">‘Ilm al-Lughah</div>
    <div class="meta">164 hlm · 6 bab · fonetik, sharaf, nahwu, semantik</div>
    <div class="desc">Dasar-dasar linguistik: fonetik, sharaf, nahwu & semantik beserta tokoh-tokohnya.</div>
    <div class="chips"><span>Linguistik</span><span>4 Tingkatan</span><span>Soal + kunci</span></div>
    <div class="stat"><div><b>164</b><small>halaman</small></div><div><b>6</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
+   <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+ </a>
+
+ <a class="card b3" href="maqal.html" data-t="Fann al-Maqāl">
+  <div class="in"><div class="glare"></div><div class="sweep"></div>
+   <div class="num">Kitab ٣ <em>ج</em> <i>Baru</i></div>
+   <div class="ar">فَنُّ المَقَالِ <br>فِي الأَدَبِ المِصْرِيِّ الحَدِيثِ</div>
+   <div class="en">Fann al-Maqāl</div>
+   <div class="meta">142 hlm · seni menulis maqāl · terus diperbarui</div>
+   <div class="desc">Seni menulis maqāl: konsep, struktur, jenis-jenis maqāl, contoh terapan & sejarahnya.</div>
+   <div class="chips"><span>Kitābah</span><span>Jenis Maqāl</span><span>Firqah Ūlā</span></div>
+   <div class="stat"><div><b>142</b><small>halaman</small></div><div><b>7</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
    <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
   </div>
  </a>
