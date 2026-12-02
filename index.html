@@ -188,6 +188,40 @@ footer .du{font-family:"Amiri Quran",Amiri,serif;font-size:20px;color:var(--gold
  .mihrab{padding-top:30px}.meta,footer{display:none}.ayat .frame{height:92px}
 }
 
+
+/* ---------- hub upgrades ---------- */
+.hubbar{position:relative;z-index:3;max-width:1100px;margin:0 auto 22px;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:fadeUp 1s .8s forwards}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(640px,100%)}
+.stats div{text-align:center;padding:12px 6px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(214,180,103,.28);backdrop-filter:blur(6px)}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;background:linear-gradient(90deg,#d6b467,#fff3cf,#d6b467);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gobg 5s linear infinite}
+.stats small{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#b9b09a}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.act{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f3ead3;border:1px solid rgba(214,180,103,.5);background:rgba(10,20,40,.55);backdrop-filter:blur(8px);border-radius:16px;padding:9px 16px 9px 10px;transition:transform .2s,box-shadow .2s}
+.act:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(214,180,103,.2)}
+.act .pl{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(214,180,103,.18);font-size:15px}
+.act small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.act b{font-size:13.5px;font-weight:600}
+.act.gold{background:linear-gradient(90deg,#c9a24c,#f0dca4,#c9a24c);background-size:200%;animation:gobg 4s linear infinite;color:#1a1405;border:0;box-shadow:0 8px 26px rgba(214,180,103,.35)}
+.act.gold small{color:#5b4512}.act.gold .pl{background:rgba(26,20,5,.15)}
+.act[hidden]{display:none}
+.prog{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11.5px;color:#d8ccad;transform:translateZ(20px)}
+.prog .pb{flex:1;height:5px;border-radius:9px;background:rgba(214,180,103,.18);overflow:hidden}
+.prog .pb i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#d6b467,#fff3cf);box-shadow:0 0 10px rgba(255,230,160,.7);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .8s}
+.prog span{white-space:nowrap}
+@media (max-width:700px){
+ .hubbar{flex:none;margin:0 0 8px;gap:7px;width:100%}
+ .stats{display:none}
+ .acts{flex-wrap:nowrap;width:100%;gap:7px}
+ .act{flex:1;min-width:0;padding:5px 10px 5px 6px;border-radius:12px;gap:7px}
+ .act .pl{width:26px;height:26px;font-size:12px;flex:none}
+ .act small{font-size:8.5px;letter-spacing:1px}.act b{font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .act>span:last-child{min-width:0}
+ .prog{margin:2px 0 5px;font-size:10px;gap:7px}.prog .pb{height:4px}
+ .sec{display:none}
+ .card .meta{display:none}
+ .ayat .frame{height:clamp(104px,16vh,140px)}
+}
+@media (max-width:700px) and (max-height:700px){.acts{display:none}footer{display:none}.ayat .frame{height:96px}}
 /* ---------- Intro splash (Al-Azhar) ---------- */
 #intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:linear-gradient(180deg,#050b18 0%,#0e1d3c 40%,#2a2350 62%,#6b3a5a 78%,#c8664a 92%,#f0a85a 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .6s}
 #intro.bye{clip-path:inset(0 0 100% 0)}
@@ -295,21 +329,26 @@ body.pre main{display:none}
  </div>
 </section>
 
+<div class="hubbar">
+ <div class="stats" id="stats"><div><b data-n="3">0</b><small>kitab</small></div><div><b data-n="549">0</b><small>halaman</small></div><div><b data-n="3899">0</b><small>kalimat</small></div><div><b data-n="739">0</b><small>bait syair</small></div></div>
+ <div class="acts"><a class="act gold" id="resume" href="#" hidden><span class="pl">▶</span><span><small>Lanjutkan membaca</small><b id="resT"></b></span></a><a class="act" id="randK" href="#"><span class="pl">🎲</span><span><small>Murajaah</small><b>Kalimat acak</b></span></a></div>
+</div>
 <div class="sec">Pilih kitab</div>
 <section class="grid">
- <a class="card b1" href="tarikh.html" data-t="Sastra Arab Jahiliah">
+ <a data-k="aj" class="card b1" href="tarikh.html" data-t="Sastra Arab Jahiliah">
   <div class="in"><div class="glare"></div><div class="sweep"></div>
    <div class="num">Kitab ١ <em>أ</em></div>
    <div class="ar">تَارِيخُ الأَدَبِ العَرَبِيِّ <br>فِي العَصْرِ الجَاهِلِيِّ</div>
    <div class="en">Sastra Arab Jahiliah</div>
-   <div class="meta">250 hlm · 6 bab · syair, prosa & mu‘allaqāt</div>
+   <div class="meta">245 hlm · 8 bab · syair, prosa & mu‘allaqāt</div>
    <div class="desc">Sejarah sastra Arab masa Jahiliah: syair, prosa, mu‘allaqāt & para penyairnya.</div>
    <div class="chips"><span>Syair & Prosa</span><span>Mu‘allaqāt</span><span>Ringkasan bab</span></div>
-   <div class="stat"><div><b>250</b><small>halaman</small></div><div><b>6</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
+   <div class="stat"><div><b>245</b><small>halaman</small></div><div><b>8</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
+   <div class="prog" data-k="aj"><div class="pb"><i></i></div><span>Belum mulai</span></div>
    <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
   </div>
  </a>
- <a class="card b2" href="lughah.html" data-t="‘Ilm al-Lughah">
+ <a data-k="il" class="card b2" href="lughah.html" data-t="‘Ilm al-Lughah">
   <div class="in"><div class="glare"></div><div class="sweep"></div>
    <div class="num">Kitab ٢ <em>ب</em></div>
    <div class="ar">عِلْمُ اللُّغَةِ <br>أُصُولُهُ وَقَضَايَاهُ</div>
@@ -318,19 +357,21 @@ body.pre main{display:none}
    <div class="desc">Dasar-dasar linguistik: fonetik, sharaf, nahwu & semantik beserta tokoh-tokohnya.</div>
    <div class="chips"><span>Linguistik</span><span>4 Tingkatan</span><span>Soal + kunci</span></div>
    <div class="stat"><div><b>164</b><small>halaman</small></div><div><b>6</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
+   <div class="prog" data-k="il"><div class="pb"><i></i></div><span>Belum mulai</span></div>
    <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
   </div>
  </a>
 
- <a class="card b3" href="maqal.html" data-t="Fann al-Maqāl">
+ <a data-k="fm" class="card b3" href="maqal.html" data-t="Fann al-Maqāl">
   <div class="in"><div class="glare"></div><div class="sweep"></div>
-   <div class="num">Kitab ٣ <em>ج</em> <i>Baru</i></div>
+   <div class="num">Kitab ٣ <em>ج</em> <i>Lengkap</i></div>
    <div class="ar">فَنُّ المَقَالِ <br>فِي الأَدَبِ المِصْرِيِّ الحَدِيثِ</div>
    <div class="en">Fann al-Maqāl</div>
-   <div class="meta">142 hlm · seni menulis maqāl · terus diperbarui</div>
+   <div class="meta">140 hlm · 7 bab · konsep, jenis & contoh maqāl</div>
    <div class="desc">Seni menulis maqāl: konsep, struktur, jenis-jenis maqāl, contoh terapan & sejarahnya.</div>
    <div class="chips"><span>Kitābah</span><span>Jenis Maqāl</span><span>Firqah Ūlā</span></div>
-   <div class="stat"><div><b>142</b><small>halaman</small></div><div><b>7</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
+   <div class="stat"><div><b>140</b><small>halaman</small></div><div><b>7</b><small>bab</small></div><div><b>✓</b><small>i'rab</small></div></div>
+   <div class="prog" data-k="fm"><div class="pb"><i></i></div><span>Belum mulai</span></div>
    <div class="go">Mulai Membaca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
   </div>
  </a>
@@ -414,6 +455,21 @@ function iqra(x,y,href,title){
  setTimeout(()=>location.href=href,3650);
 }
 addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('portal').classList.remove('on')});
+
+// ---------- hub: progress, resume, stats, random ----------
+(function(){const g=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+ const KB={aj:{s:'tarikh',t:'Tārīkh al-Adab',T:2453},il:{s:'lughah',t:"‘Ilm al-Lughah",T:1023},fm:{s:'maqal',t:'Fann al-Maqāl',T:1162}};
+ let best=null;
+ document.querySelectorAll('.prog').forEach(el=>{const k=el.dataset.k,o=KB[k],tot=g(k+'_total',o.T),d=Math.min(g(k+'_done',[]).length,tot),pc=Math.round(d/tot*100),last=g('last_'+k,null);
+  el.querySelector('i').style.width=Math.max(pc,last?2:0)+'%';
+  el.querySelector('span').textContent=d?`${pc}% · ${d} ✓`:(last?'Sedang dibaca':'Belum mulai');
+  if(last){const card=el.closest('.card');card.setAttribute('href',o.s+'.html#resume');const go=card.querySelector('.go');go.firstChild.textContent=`Lanjutkan${last.pg?' · '+last.pg:''} `;if(!best||last.t>best.t)best={...last,k}}});
+ const rb=document.getElementById('resume');
+ if(best){rb.hidden=false;const o=KB[best.k];document.getElementById('resT').textContent=`${o.t}${best.pg?' · '+best.pg:''}`;rb.href=o.s+'.html#resume';rb.addEventListener('click',e=>{e.preventDefault();const r=rb.getBoundingClientRect();iqra(r.left+r.width/2,r.top+r.height/2,rb.getAttribute('href'),o.t)})}
+ const rk=document.getElementById('randK');rk.addEventListener('click',e=>{e.preventDefault();const ks=Object.keys(KB),k=ks[Math.random()*3|0],o=KB[k];const r=rk.getBoundingClientRect();iqra(r.left+r.width/2,r.top+r.height/2,o.s+'.html#rand','🎲 '+o.t)});
+ const st=document.getElementById('stats');let ran=false;function count(){if(ran)return;ran=true;st.querySelectorAll('b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const k=Math.min((t-t0)/1600,1),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e).toLocaleString('id-ID');if(k<1)requestAnimationFrame(f)})(t0)})}
+ setTimeout(count,document.getElementById('intro')?4600:900);
+})();
 </script>
 </body>
 </html>

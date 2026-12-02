@@ -3059,7 +3059,7 @@ BOOK.forEach(p=>p.items.forEach(x=>{if(x.t==='s'&&!x.d)x.d={m:`Kalimat pengantar
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   let showH=store.get('il_harakat',true);
   const fmtAr=s=>esc(showH?s:strip(s)).replace(/﴿([^﴾]*)﴾/g,'<span class="q">﴿$1﴾</span>');
-  const fmtId=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\((\d)\)/g,'<sup>($1)</sup>');
+  const fmtId=s=>esc(s).replace(/\*\*((?:[^*]|\*[^*]+\*)+?)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\((\d)\)/g,'<sup>($1)</sup>');
   const norm=s=>strip(s).replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'').toLowerCase().replace(/[‘’'’ʿ]/g,'');
   const goTo=(el,blk='start')=>{let n=0;const f=()=>{const r=el.getBoundingClientRect();const off=blk==='center'?(innerHeight-r.height)/2:(innerWidth<=960?175:135);window.scrollTo({top:scrollY+r.top-Math.max(off,60),behavior:'instant'});if(++n<6)setTimeout(f,90)};f()};
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&find(id);if(!el)return;e.preventDefault();goTo(el,'start');try{history.replaceState(null,'','#'+id)}catch(_){}});
@@ -3348,5 +3348,96 @@ body.fs-on.sb-min .layout>main{max-width:1100px;margin:0 auto;width:100%}
 
 
 
+
+
+<style id="unify">
+:root{--kA:#1b3157;--kB:#0b182d}
+body[data-kitab="2"]{--kA:#2c2550;--kB:#100d24}
+body[data-kitab="3"]{--kA:#173f3a;--kB:#0a1f1d}
+.hero.uni{background:radial-gradient(120% 90% at 50% 0%,var(--kA) 0%,var(--kB) 78%);padding:34px 26px 120px;border:1px solid rgba(214,180,103,.35);border-radius:26px 26px 22px 22px;isolation:isolate;text-align:center}
+.hero.uni:before{background:radial-gradient(1.2px 1.2px at 12% 18%,#f0dca4 50%,transparent 51%),radial-gradient(1px 1px at 28% 40%,#f0dca4 50%,transparent 51%),radial-gradient(1.4px 1.4px at 46% 12%,#fff3cf 50%,transparent 51%),radial-gradient(1px 1px at 66% 30%,#f0dca4 50%,transparent 51%),radial-gradient(1.3px 1.3px at 84% 16%,#fff3cf 50%,transparent 51%),radial-gradient(1px 1px at 92% 44%,#f0dca4 50%,transparent 51%),radial-gradient(1px 1px at 6% 52%,#f0dca4 50%,transparent 51%),radial-gradient(1.2px 1.2px at 74% 56%,#f0dca4 50%,transparent 51%),radial-gradient(circle at 50% 0%,rgba(255,214,130,.25),transparent 40%)!important;animation:uTw 4s ease-in-out infinite alternate}
+@keyframes uTw{to{opacity:.55}}
+.hero.uni .u-arch{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(560px,88%);height:calc(100% - 28px);border:1.5px solid rgba(214,180,103,.55);border-bottom:0;border-radius:999px 999px 0 0/260px 260px 0 0;pointer-events:none;z-index:-1}
+.hero.uni .u-arch::after{content:"";position:absolute;inset:8px 8px 0;border:1px solid rgba(214,180,103,.25);border-bottom:0;border-radius:inherit}
+.hero.uni .u-lamp{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:2px;height:26px;background:linear-gradient(#d6b467,#a07e2e)}
+.hero.uni .u-lamp::after{content:"";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);width:16px;height:20px;border-radius:8px 8px 10px 10px;background:radial-gradient(circle at 50% 60%,#fff3cf,#e8b85a 60%,#a5731c);box-shadow:0 0 22px 8px rgba(255,200,110,.45);animation:uSw 3.6s ease-in-out infinite alternate;transform-origin:50% -20px}
+@keyframes uSw{from{transform:translateX(-50%) rotate(-4deg)}to{transform:translateX(-50%) rotate(4deg)}}
+.hero.uni .u-badge{display:inline-flex;align-items:center;gap:10px;margin:30px 0 6px;font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.hero.uni .u-badge em{font-family:"Aref Ruqaa",Amiri,serif;font-style:normal;font-size:26px;letter-spacing:0;line-height:1}
+.hero.uni .u-badge::before,.hero.uni .u-badge::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#d6b467)}
+.hero.uni .u-badge::after{transform:scaleX(-1)}
+.hero.uni .ar-title{text-align:center;font-weight:700;background:linear-gradient(90deg,#d6b467,#fff3cf,#d6b467);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:uSh 6s linear infinite;text-shadow:none}
+@keyframes uSh{to{background-position:-200% 0}}
+.hero.uni h1{color:#f6ecd2}
+.hero.uni p{margin-left:auto;margin-right:auto}
+.hero.uni .meta{justify-content:center}
+.hero.uni .u-sky{position:absolute;left:0;right:0;bottom:-2px;height:110px;z-index:-1;pointer-events:none;opacity:.9}
+.hero.uni .u-sky svg{width:100%;height:100%;display:block}
+.u-prog{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.u-ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(#e9cf87 calc(var(--p)*1%),rgba(214,180,103,.18) 0);display:grid;place-items:center;position:relative}
+.u-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--kB)}
+.u-ring b{position:relative;font-size:14px;color:#f6ecd2}
+.u-ptxt{text-align:left;font-size:12.5px;color:#d8ccad;line-height:1.5}
+.u-ptxt strong{display:block;color:#f6ecd2;font-size:15px}
+.u-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.u-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;border:1px solid rgba(214,180,103,.55);color:#f3ead3;background:rgba(255,255,255,.04);font-family:inherit}
+.u-btn.gold{background:linear-gradient(90deg,#c9a24c,#f0dca4,#c9a24c);background-size:200%;color:#1b2333;border:0;animation:uSh 4s linear infinite;box-shadow:0 6px 20px rgba(214,180,103,.3)}
+.u-btn:hover{transform:translateY(-1px)}
+[hidden].u-btn{display:none!important}
+#uHome{text-decoration:none;display:grid;place-items:center}
+#uToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:90;background:linear-gradient(160deg,var(--kA),var(--kB));color:#f3ead3;border:1px solid rgba(214,180,103,.55);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1);width:max-content;max-width:calc(100vw - 24px);font-size:13.5px;white-space:nowrap}
+#uToast.on{transform:translate(-50%,0)}
+#uToast button{border:0;cursor:pointer;font-family:inherit}
+#uToast .go{background:#e9cf87;color:#1b2333;border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
+#uToast .x{background:none;color:#d8ccad;font-size:18px;padding:0 4px}
+.u-next{margin:26px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.u-next a{display:block;text-decoration:none;border-radius:18px;padding:16px 18px;color:#f3ead3;border:1px solid rgba(214,180,103,.4);position:relative;overflow:hidden}
+.u-next a small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.u-next a b{font-family:Amiri,serif;font-size:22px;color:#e9cf87;display:block;direction:rtl;text-align:right}
+.u-next a span{font-size:13px;color:#d8ccad}
+.u-next .n1{background:linear-gradient(160deg,#1b3157,#0b182d)}.u-next .n2{background:linear-gradient(160deg,#2c2550,#100d24)}.u-next .n3{background:linear-gradient(160deg,#173f3a,#0a1f1d)}
+.u-next .home{background:linear-gradient(160deg,#3a2c12,#16100a)}
+@media (max-width:640px){.hero.uni{padding:26px 16px 100px}.hero.uni .u-sky{height:80px}}
+</style>
+<script>
+(function(){
+ const BOOKS={tarikh:{n:1,k:'aj',ar:'أ',num:'١',t:'Tārīkh al-Adab al-Jāhilī',a:'تَارِيخُ الأَدَبِ الجَاهِلِيِّ'},lughah:{n:2,k:'il',ar:'ب',num:'٢',t:"‘Ilm al-Lughah",a:'عِلْمُ اللُّغَةِ'},maqal:{n:3,k:'fm',ar:'ج',num:'٣',t:'Fann al-Maqāl',a:'فَنُّ المَقَالِ'}};
+ const slug=Object.keys(BOOKS).find(s=>location.pathname.includes(s))||'maqal',B=BOOKS[slug];
+ document.body.dataset.kitab=B.n;
+ const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const hero=document.querySelector('.hero');
+ const SKY='M360 280h830v120h-830zM360 280h10v-10l-5-6-5 6zM378 280h10v-10l-5-6-5 6zM396 280h10v-10l-5-6-5 6zM414 280h10v-10l-5-6-5 6zM432 280h10v-10l-5-6-5 6zM450 280h10v-10l-5-6-5 6zM468 280h10v-10l-5-6-5 6zM486 280h10v-10l-5-6-5 6zM504 280h10v-10l-5-6-5 6zM522 280h10v-10l-5-6-5 6zM540 280h10v-10l-5-6-5 6zM558 280h10v-10l-5-6-5 6zM576 280h10v-10l-5-6-5 6zM594 280h10v-10l-5-6-5 6zM612 280h10v-10l-5-6-5 6zM630 280h10v-10l-5-6-5 6zM648 280h10v-10l-5-6-5 6zM666 280h10v-10l-5-6-5 6zM684 280h10v-10l-5-6-5 6zM702 280h10v-10l-5-6-5 6zM720 280h10v-10l-5-6-5 6zM738 280h10v-10l-5-6-5 6zM756 280h10v-10l-5-6-5 6zM774 280h10v-10l-5-6-5 6zM792 280h10v-10l-5-6-5 6zM810 280h10v-10l-5-6-5 6zM828 280h10v-10l-5-6-5 6zM846 280h10v-10l-5-6-5 6zM864 280h10v-10l-5-6-5 6zM882 280h10v-10l-5-6-5 6zM900 280h10v-10l-5-6-5 6zM918 280h10v-10l-5-6-5 6zM936 280h10v-10l-5-6-5 6zM954 280h10v-10l-5-6-5 6zM972 280h10v-10l-5-6-5 6zM990 280h10v-10l-5-6-5 6zM1008 280h10v-10l-5-6-5 6zM1026 280h10v-10l-5-6-5 6zM1044 280h10v-10l-5-6-5 6zM1062 280h10v-10l-5-6-5 6zM1080 280h10v-10l-5-6-5 6zM1098 280h10v-10l-5-6-5 6zM1116 280h10v-10l-5-6-5 6zM1134 280h10v-10l-5-6-5 6zM1152 280h10v-10l-5-6-5 6zM1170 280h10v-10l-5-6-5 6zM1188 280h10v-10l-5-6-5 6zM640 235h160v45h-160zM640 225h10v-9l-5-5-5 5zM656 225h10v-9l-5-5-5 5zM672 225h10v-9l-5-5-5 5zM688 225h10v-9l-5-5-5 5zM704 225h10v-9l-5-5-5 5zM720 225h10v-9l-5-5-5 5zM736 225h10v-9l-5-5-5 5zM752 225h10v-9l-5-5-5 5zM768 225h10v-9l-5-5-5 5zM784 225h10v-9l-5-5-5 5zM491 280h108v14h-108zM495 280C495 225 530 212.5 545 205C560 212.5 595 225 595 280zM543.5 189h3v16h-3zM861 280h88v14h-88zM865 280C865 236 893 226 905 220C917 226 945 236 945 280zM903.5 204h3v16h-3zM1086 280h68v14h-68zM1090 280C1090 247 1111 239.5 1120 235C1129 239.5 1150 247 1150 280zM1118.5 219h3v16h-3zM996.06 189.8h27.88v90.19999999999999h-27.88zM990.06 189.8h39.879999999999995l-6 8h-27.88zM999.34 124.20000000000002h21.32v65.6h-21.32zM993.34 124.20000000000002h33.32l-6 8h-21.32zM1001.8 75.00000000000003h16.4v49.199999999999996h-16.4zM995.8 75.00000000000003h28.4l-6 8h-16.4zM1004.26 53.68000000000003h11.479999999999999v21.32h-11.479999999999999zM1002.62 53.68000000000003C1002.62 42.72070000000002 1008.2288 39.73180000000003 1010 33.754000000000026C1011.7712 39.73180000000003 1017.38 42.72070000000002 1017.38 53.68000000000003zM1008.8 19.754000000000026h2.4v14h-2.4zM1010 11.754000000000026a4 4 0 1 0 .1 0zM705.96 141.39999999999998h28.080000000000002v93.60000000000001h-28.080000000000002zM699.96 141.39999999999998h40.08l-6 8h-28.080000000000002zM708.3 86.79999999999998h23.400000000000002v54.6h-23.400000000000002zM702.3 86.79999999999998h35.400000000000006l-6 8h-23.400000000000002zM706.74 60.27999999999999h26.52v26.52h-26.52zM700.74 60.27999999999999h38.519999999999996l-6 8h-26.52zM707.5200000000001 38.43999999999998h9.36v21.84h-9.36zM706.35 38.43999999999998C706.35 29.75274999999998 710.796 27.383499999999984 712.2 22.644999999999982C713.604 27.383499999999984 718.0500000000001 29.75274999999998 718.0500000000001 38.43999999999998zM711 8.644999999999982h2.4v14h-2.4zM712.2 0.6449999999999818a4 4 0 1 0 .1 0zM723.12 38.43999999999998h9.36v21.84h-9.36zM721.9499999999999 38.43999999999998C721.9499999999999 29.75274999999998 726.396 27.383499999999984 727.8 22.644999999999982C729.204 27.383499999999984 733.65 29.75274999999998 733.65 38.43999999999998zM726.5999999999999 8.644999999999982h2.4v14h-2.4zM727.8 0.6449999999999818a4 4 0 1 0 .1 0zM829.8 199.25h20.4v80.75h-20.4zM823.8 199.25h32.4l-6 8h-20.4zM832.35 148.25h15.299999999999999v51h-15.299999999999999zM826.35 148.25h27.299999999999997l-6 8h-15.299999999999999zM834.9 129.55h10.2v18.7h-10.2zM834.05 129.55C834.05 120.71425 838.572 118.30450000000002 840 113.48500000000001C841.428 118.30450000000002 845.95 120.71425 845.95 129.55zM838.8 99.48500000000001h2.4v14h-2.4zM840 91.48500000000001a4 4 0 1 0 .1 0zM421.6 213.5h16.799999999999997v66.5h-16.799999999999997zM415.6 213.5h28.799999999999997l-6 8h-16.799999999999997zM423.7 171.5h12.6v42h-12.6zM417.7 171.5h24.6l-6 8h-12.6zM425.8 156.1h8.399999999999999v15.399999999999999h-8.399999999999999zM425.1 156.1C425.1 148.8235 428.824 146.839 430 142.87C431.176 146.839 434.9 148.8235 434.9 156.1zM428.8 128.87h2.4v14h-2.4zM430 120.87a4 4 0 1 0 .1 0zM296 260h8v90h-8zM290 300.5h20l-6 8h-8zM295 260L300 234L305 260zM146 310h8v60h-8zM140 337h20l-6 8h-8zM145 310L150 284L155 310z';
+ function total(){try{let n=0;for(const p of BOOK)for(const it of p.items)if(it.t==='s'||it.t==='v')n++;return n||1}catch(e){return 1}}
+ function doneN(){return get(B.k+'_done',[]).length}
+ if(hero){hero.classList.add('uni');
+  hero.insertAdjacentHTML('afterbegin',`<div class="u-arch"><div class="u-lamp"></div></div><div class="u-badge">Kitab ${B.num} <em>${B.ar}</em></div>`);
+  hero.insertAdjacentHTML('beforeend',`<div class="u-prog"><div class="u-ring" id="uRing"><b id="uPct">0%</b></div><div class="u-ptxt"><strong id="uDone">0 kalimat dikuasai</strong>dari <span id="uTot">0</span> kalimat · tandai ✓ untuk progres</div></div>
+  <div class="u-btns"><button class="u-btn gold" id="uResume" hidden>▶ Lanjutkan <span id="uResTxt"></span></button><a class="u-btn" href="index.html">⌂ Pilih Kitab</a></div>
+  <div class="u-sky"><svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path d="${SKY}" fill="rgba(5,10,22,.55)"/></svg></div>`)}
+ function prog(){const t=total(),d=Math.min(doneN(),t),p=Math.round(d/t*100);const r=document.getElementById('uRing');if(!r)return;r.style.setProperty('--p',p);document.getElementById('uPct').textContent=p+'%';document.getElementById('uDone').textContent=d+' kalimat dikuasai';document.getElementById('uTot').textContent=t;set(B.k+'_total',t)}
+ // home button in top bar
+ const tb=document.getElementById('themeBtn');
+ if(tb&&!document.getElementById('uHome'))tb.insertAdjacentHTML('beforebegin','<a id="uHome" class="iconbtn" href="index.html" title="Pilih Kitab" aria-label="Pilih Kitab"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>');
+ // next-kitab endcard
+ const end=document.querySelector('.endcard');
+ if(end){const others=Object.entries(BOOKS).filter(([s])=>s!==slug);end.insertAdjacentHTML('beforebegin',`<div class="u-next">${others.map(([s,o])=>`<a class="n${o.n}" href="${s}.html"><small>Kitab ${o.num} · lanjut belajar</small><b>${o.a}</b><span>${o.t} →</span></a>`).join('')}<a class="home" href="index.html"><small>Perpustakaan</small><b>اخْتَرْ كِتَابًا</b><span>Kembali ke Pilih Kitab ⌂</span></a></div>`)}
+ // last-read tracking
+ const LK='last_'+B.k;let tm;
+ function cur(){const hh=(document.querySelector('header.top')||{}).offsetHeight||120;const els=document.querySelectorAll('#content [data-id]');for(const e of els){const r=e.getBoundingClientRect();if(r.bottom>hh+10)return e}return null}
+ addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(scrollY<300)return;const e=cur();if(!e)return;const pi=document.getElementById('pageInd');set(LK,{id:e.dataset.id,pg:pi?pi.textContent.trim():'',t:Date.now()})},500)},{passive:true});
+ function goId(id){let n=0;(function f(){const e=document.querySelector(`#content [data-id="${CSS.escape(id)}"]`);if(!e&&n===0){const sec=document.getElementById('p'+String(id).split('.')[0]);if(sec)scrollTo({top:sec.getBoundingClientRect().top+scrollY-130})}if(e){const hh=(document.querySelector('header.top')||{}).offsetHeight||120;scrollTo({top:e.getBoundingClientRect().top+scrollY-hh-14,behavior:'smooth'});e.classList.add('u-flash');return}if(n++<40)setTimeout(f,100)})()}
+ function init(){prog();
+  const last=get(LK,null),rb=document.getElementById('uResume');
+  if(last&&last.id&&rb){rb.hidden=false;document.getElementById('uResTxt').textContent=last.pg?'· '+last.pg:'';rb.onclick=()=>goId(last.id)}
+  const h=location.hash;
+  if(h==='#resume'&&last){history.replaceState(null,'',location.pathname);setTimeout(()=>goId(last.id),300)}
+  else if(h==='#rand'){history.replaceState(null,'',location.pathname);setTimeout(()=>{const b=document.getElementById('randUnBtn')||document.getElementById('randBtn');b&&b.click()},500)}
+  else if(last&&last.id&&!h&&scrollY<50){const t=document.createElement('div');t.id='uToast';t.innerHTML=`<span>📖 Terakhir dibaca <b>${last.pg||''}</b></span><button class="go">Lanjutkan</button><button class="x" aria-label="Tutup">×</button>`;document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),900);const close=()=>{t.classList.remove('on');setTimeout(()=>t.remove(),600)};t.querySelector('.go').onclick=()=>{close();goId(last.id)};t.querySelector('.x').onclick=close;setTimeout(close,9000)}
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('.ck'))setTimeout(prog,50)});
+ if(document.readyState==='complete')setTimeout(init,200);else addEventListener('load',()=>setTimeout(init,200));
+})();
+</script>
+<style>.u-flash{animation:uFl 1.6s ease}@keyframes uFl{0%,40%{box-shadow:0 0 0 3px #e9cf87,0 0 30px rgba(233,207,135,.6)}}</style>
 </body>
 </html>
